@@ -17,22 +17,21 @@ export function Calculator() {
     if (type === 'operator') return operatorPaw;
     if (type === 'equals') return equalPaw;
     if (type === 'operatorClean') return cleanPaw;
-
-
     return pawCatImage;
   };
 
 
   return (
     <div>
-      <input
-        type="text"
-        className="w-full h-24 text-3xl border-4 border-rose-200 text-right bg-gray-100 border-2 border-gray-300 rounded-lg px-4 py-2 mb-4"
-        placeholder="0"
-        readOnly
-      />
-
-      <div className="grid grid-cols-5 mb-4 gap-3">
+      <div className="flex px-30">
+        <input
+          type="text"
+          className="w-full h-24 text-3xl border-4 border-rose-200 text-right bg-gray-100 border-2 border-gray-300 rounded-lg px-4 py-2 mb-4"
+          placeholder="0"
+          readOnly
+        />
+      </div>
+      <div className="grid grid-cols-5 my-4 gap-3 px-20 ">
         {buttonLayout.map((row, rowIndex) => (
           row.map((btn, btnIndex) => (
             <Button
