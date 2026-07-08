@@ -1,11 +1,13 @@
 import './App.css'
 import { useState } from 'react'
-import { Calculator } from './components'
+import { Calculator } from './components/LayoutCalculator/Calculator.jsx'
 import { Toggle } from "./components/Buttons/Toggle.jsx";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 function App() {
   const [open, setOpen] = useState(true);
+  const [mode, setMode] = useState('simple');
+
   return (
     <div className="bg-gray-100 min-h-screen flex flex-col md:flex-row relative">
       <div className="flex-1 p-6 md:px-20">
@@ -15,8 +17,8 @@ function App() {
             <p className="text-gray-600 max-w-xl">Seja bem-vindo! essa aplicação permite realizar cálculos simples e avançados.</p>
           </div>
 
-          <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
-            <Toggle />
+          <div className="flex items-center gap- w-full md:w-auto justify-between md:justify-end">
+            <Toggle value={mode} onChange={setMode} />
             {!open && (
               <button
                 onClick={() => setOpen(true)}
@@ -30,7 +32,7 @@ function App() {
         </header>
 
         <main>
-          <Calculator />
+          <Calculator mode={mode} />
         </main>
       </div>
 

@@ -1,8 +1,4 @@
-import { useState } from "react";
-
-export function Toggle() {
-  const [selected, setSelected] = useState("simple");
-
+export function Toggle({ value, onChange }) {
   return (
     <div className="relative flex w-60 h-10 rounded-full bg-[#FBECEC]">
       <div
@@ -16,14 +12,14 @@ export function Toggle() {
         bg-[#EC7B93]
         shadow-[2px_0px_0_#8F3C47]
         transition-transform duration-300 ease-in-out
-        ${selected === "scientific" ? "translate-x-full" : ""}
+        ${value === "scientific" ? "translate-x-full" : ""}
         `}
       />
 
       <button
-        onClick={() => setSelected("simple")}
+        onClick={() => onChange("simple")}
         className={`relative z-10 flex-1 font-bold transition-colors
-          ${selected === "simple"
+          ${value === "simple"
             ? "text-white"
             : "text-[#9E6A5D]"}
         `}
@@ -32,9 +28,9 @@ export function Toggle() {
       </button>
 
       <button
-        onClick={() => setSelected("scientific")}
+        onClick={() => onChange("scientific")}
         className={`relative z-10 flex-1 font-bold transition-colors
-          ${selected === "scientific"
+          ${value === "scientific"
             ? "text-white"
             : "text-[#9E6A5D]"}
         `}
